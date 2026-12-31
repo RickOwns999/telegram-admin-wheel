@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101525">
+  <title>Колесо админки</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">🎡</div>
+      <div class="brand-copy">
+        <p class="eyebrow">РАЗЫГРЫШ ПРИВИЛЕГИЙ</p>
+        <h1>Колесо админки</h1>
+      </div>
+      <span class="role-pill hidden" id="role-pill"></span>
+      <span class="live-dot" aria-label="Приложение запущено"></span>
+    </header>
+
+    <section class="panel wheel-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">СЛУЧАЙНЫЙ ВЫБОР</p>
+          <h2>Кто получит админку?</h2>
+        </div>
+        <span class="pill" id="participant-count">0 участников</span>
+      </div>
+      <div class="wheel-stage">
+        <div class="pointer" aria-hidden="true"></div>
+        <div class="wheel-frame">
+          <canvas id="wheel" width="640" height="640" aria-label="Колесо участников"></canvas>
+          <button class="wheel-center" id="wheel-spin" type="button" aria-label="Запустить вращение" disabled>SPIN<br><span>🎯</span></button>
+        </div>
+      </div>
+      <div class="prize-line">
+        <span>Приз</span>
+        <strong id="prize-preview">1 день админки</strong>
+      </div>
+      <button class="primary-button" id="spin-button" type="button" disabled>
+        <span>Крутить колесо</span><span class="button-icon">✦</span>
+      </button>
+      <p class="muted-note" id="spin-note">Нажми кнопку, чтобы запустить розыгрыш. Результат увидишь только ты и администратор.</p>
+      <div class="result-box hidden" id="result-box" role="status" aria-live="polite">
+        <div class="trophy">🏆</div>
+        <div>
+          <p class="eyebrow">РЕЗУЛЬТАТ РОЗЫГРЫША</p>
+          <h3 id="winner-name">—</h3>
+          <p id="winner-prize">—</p>
+        </div>
+      </div>
+      <p class="status-message" id="status-message" aria-live="polite"></p>
+    </section>
+
+    <section class="panel settings-panel hidden" id="settings-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">ТОЛЬКО ДЛЯ АДМИНИСТРАТОРА</p>
+          <h2>Настройки колеса</h2>
+        </div>
+        <span class="settings-icon">⚙</span>
+      </div>
+      <label class="field-label" for="participants">Список участников</label>
+      <textarea id="participants" rows="6" placeholder="Каждого участника — с новой строки&#10;Например:&#10;Аня&#10;Максим&#10;Дима"></textarea>
+      <div class="field-row">
+        <div class="field-grow">
+          <label class="field-label" for="days">Дней админки победителю</label>
+          <input id="days" type="number" min="1" max="365" value="1" inputmode="numeric">
+        </div>
+        <button class="secondary-button" id="save-button" type="button">Сохранить</button>
+      </div>
+      <p class="helper-text">Повторяющиеся имена будут объединены. Максимум — 100 участников. Только администратор может менять эти значения.</p>
+    </section>
+
+    <section class="panel history-panel hidden" id="history-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">ТОЛЬКО ДЛЯ АДМИНИСТРАТОРА</p>
+          <h2>История результатов</h2>
+        </div>
+        <span class="history-icon">↗</span>
+      </div>
+      <div id="history-list" class="history-list">
+        <p class="empty-state">Пока розыгрышей не было.</p>
+      </div>
+    </section>
+    <footer>Колесо админки · история доступна администратору</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
