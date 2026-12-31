@@ -109,7 +109,7 @@
       ctx.shadowBlur = 4;
       const fontSize = Math.max(12, Math.min(20, 230 / names.length));
       ctx.font = `700 ${fontSize}px -apple-system, sans-serif`;
-      let label = name;
+      let label = String(name).split('|')[0].trim();
       const maxWidth = radius * .62;
       while (ctx.measureText(label).width > maxWidth && label.length > 4) label = label.slice(0, -2) + '…';
       ctx.fillText(label, radius - 22, 0, maxWidth);
@@ -280,7 +280,8 @@
       await animateWheel(result.winner_index);
 
       $('winner-name').textContent = result.winner;
-      $('winner-prize').textContent = `${result.days} ${pluralDays(result.days)} админки · розыгрыш №${result.id}`;
+      const grantMessage = result.admin_grant?.message ? ` · ${result.admin_grant.message}` : '';
+      $('winner-prize').textContent = `${result.days} ${pluralDays(result.days)} админки · розыгрыш №${result.id}${grantMessage}`;
       resultBox.classList.remove('hidden');
 
       if (isAdmin) {

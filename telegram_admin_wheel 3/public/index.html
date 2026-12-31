@@ -63,7 +63,7 @@
         <span class="settings-icon">⚙</span>
       </div>
       <label class="field-label" for="participants">Список участников</label>
-      <textarea id="participants" rows="6" placeholder="Каждого участника — с новой строки&#10;Например:&#10;Аня&#10;Максим&#10;Дима"></textarea>
+      <textarea id="participants" rows="6" placeholder="Каждого участника — с новой строки&#10;Имя | Telegram ID&#10;Аня | 123456789&#10;Максим | 987654321"></textarea>
       <div class="field-row">
         <div class="field-grow">
           <label class="field-label" for="days">Дней админки победителю</label>
@@ -71,7 +71,7 @@
         </div>
         <button class="secondary-button" id="save-button" type="button">Сохранить</button>
       </div>
-      <p class="helper-text">Повторяющиеся имена будут объединены. Максимум — 100 участников. Только администратор может менять эти значения.</p>
+      <p class="helper-text">Укажи каждого участника как Имя | Telegram ID. ID участник получает командой /id у бота. Все участники должны вступить в канал. Максимум — 100 участников. Победитель получит только право публикации постов.</p>
     </section>
 
     <section class="panel history-panel hidden" id="history-panel">

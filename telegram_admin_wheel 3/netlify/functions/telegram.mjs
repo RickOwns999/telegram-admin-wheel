@@ -30,6 +30,20 @@ export default async function handler(request) {
 
   try {
     const update = await request.json();
+
+    // When the bot is added to a channel, send the channel ID to the person who added it.
+    const membershipChange = update?.my_chat_member;
+    if (membershipChange?.chat?.type === "channel") {
+      const actorId = membershipChange.from?.id;
+      if (actorId) {
+        await telegramCall("sendMessage", {
+          chat_id: actorId,
+          text: `Бот подключён к каналу «${membershipChange.chat.title || "без названия"}». ID канала: ${membershipChange.chat.id}.\nДобавь этот ID в Netlify как TARGET_CHAT_ID.\nПроверь, что у бота есть права «Публиковать сообщения» и «Добавлять администраторов».`
+        });
+      }
+      return json({ ok: true });
+    }
+
     const message = update?.message;
     const chatId = message?.chat?.id;
     const text = String(message?.text || "").trim();
